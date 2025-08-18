@@ -1,19 +1,14 @@
-// providers.tsx
 "use client";
 
 import { ReactNode } from "react";
-import { ThemeProvider, CssBaseline } from "@mui/material";
-import theme from "../theme/theme";
+import { SessionProvider as Provider } from "next-auth/react";
 
-interface ProvidersProps {
+interface Props {
   children: ReactNode;
 }
 
-export default function Providers({ children }: ProvidersProps) {
-  return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      {children}
-    </ThemeProvider>
-  );
+function SessionProvider({ children }: Props) {
+  return <Provider>{children}</Provider>;
 }
+
+export default SessionProvider;
