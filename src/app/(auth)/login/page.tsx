@@ -20,7 +20,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-primary/20 to-primary/50 transition-colors">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-100 via-white to-primary-200">
+      {" "}
       {/* Toggle dark mode */}
       <button
         onClick={() => setDarkMode(!darkMode)}
@@ -28,17 +29,15 @@ export default function LoginPage() {
       >
         {darkMode ? "☀️" : "🌙"}
       </button>
-
       <div className="bg-secondary dark:bg-gray-800 text-foreground dark:text-foreground rounded-3xl shadow-2xl p-10 w-full max-w-md transition-colors">
         {/* Logo */}
         <div className="flex justify-center mb-6">
           <Image
-            className="dark:invert"
-            src="/logo/logofull.png"
-            alt="Next.js logo"
-            width={180}
-            height={38}
-            priority
+            src="/logo/minilogo.png"
+            alt="Recipe Logo"
+            width={130}
+            height={0}
+            className="h-auto"
           />
         </div>
 

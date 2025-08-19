@@ -6,15 +6,15 @@ export function middleware(req: NextRequest) {
   const token = req.cookies.get("token");
   const { pathname } = req.nextUrl;
 
-  // If not redirect to login
-  if (!token && pathname !== "/login") {
-    return NextResponse.redirect(new URL("/login", req.url));
-  }
+  // // If not redirect to login
+  // if (!token && pathname !== "/login") {
+  //   return NextResponse.redirect(new URL("/login", req.url));
+  // }
 
-  // If logged go to dashboard
-  if (token && pathname === "/login") {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
-  }
+  // // If logged go to dashboard
+  // if (token && pathname === "/login") {
+  //   return NextResponse.redirect(new URL("/dashboard", req.url));
+  // }
 
   return NextResponse.next();
 }

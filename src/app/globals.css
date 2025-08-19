@@ -2,20 +2,26 @@
 
 /* Variables por defecto (modo claro) */
 :root {
+  --primary: #6a1b9a;
+  --primary-100: #f3e5f5;
+  --primary-200: #e1bee7;
+
+  --secondary: #dbd9d9;
   --background: #ffffff;
-  --foreground: #ffffff;
-  --primary: oklch(49.6% 0.265 301.924);
-  --secondary: #010000;
+  --foreground: #030303;
   --font-sans: Arial, Helvetica, sans-serif;
   --font-mono: monospace;
 }
 
 /* Modo oscuro por clase 'dark' */
 .dark {
+  --primary: #6a1b9a;
+  --primary-100: #4a148c;
+  --primary-200: #7b1fa2;
+
+  --secondary: #1f1f1f;
   --background: #0a0a0a;
   --foreground: #ededed;
-  --primary: oklch(49.6% 0.265 301.924);
-  --secondary: #1f1f1f;
 }
 
 /* Aplicar variables */
@@ -29,16 +35,46 @@ body {
 
 /* Tailwind utilities con variables */
 @layer utilities {
+  /* Colors */
   .bg-primary {
     background-color: var(--primary) !important;
+  }
+  .bg-primary-100 {
+    background-color: var(--primary-100) !important;
+  }
+  .bg-primary-200 {
+    background-color: var(--primary-200) !important;
   }
   .text-primary {
     color: var(--primary) !important;
   }
+  .text-primary-100 {
+    color: var(--primary-100) !important;
+  }
+  .text-primary-200 {
+    color: var(--primary-200) !important;
+  }
+
   .bg-secondary {
     background-color: var(--secondary) !important;
   }
+
   .text-secondary {
     color: var(--secondary) !important;
+  }
+
+  /* Gradients */
+  .from-primary-100 {
+    --tw-gradient-from: var(--primary-100) var(--tw-gradient-from-position);
+    --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+  .via-primary {
+    --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from),
+      var(--primary) var(--tw-gradient-via-position), var(--tw-gradient-to);
+  }
+  .to-primary-200 {
+    --tw-gradient-to: var(--primary-200) var(--tw-gradient-to-position);
   }
 }
